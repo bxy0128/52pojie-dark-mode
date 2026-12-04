@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.6.6
+// @version      1.6.9
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -159,9 +159,34 @@ html[data-pj-theme="dark"] .comiis_nav {
 html[data-pj-theme="dark"] .comiis_nav a { color: var(--pj-text); }
 html[data-pj-theme="dark"] .comiis_nav a:hover { color: var(--pj-link-hover); }
 /* 版块快捷导航的图标是整张白底 JPG，默认隐藏并保留原有 58px 间隔，可在设置中开启 */
-html[data-pj-theme="dark"][data-pj-nav-icons="off"] .comiis_nav ul[class*="nav_ico"] {
+html[data-pj-theme="dark"] .comiis_nav ul[class*="nav_ico"] {
   background-image: none !important;
   background-color: transparent !important;
+  position: relative;
+}
+html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul.nav_ico01::before {
+  background-image: url(https://static.52pojie.cn/static/image/common/nav_ico01.jpg);
+}
+html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul.nav_ico02::before {
+  background-image: url(https://static.52pojie.cn/static/image/common/nav_ico02.jpg);
+}
+html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul.nav_ico03::before {
+  background-image: url(https://static.52pojie.cn/static/image/common/nav_ico03.jpg);
+}
+html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul.nav_ico04::before {
+  background-image: url(https://static.52pojie.cn/static/image/common/nav_ico04.jpg);
+}
+html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul[class*="nav_ico"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 50px;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  filter: invert(0.86) hue-rotate(180deg) brightness(1.12);
+  pointer-events: none;
 }
 html[data-pj-theme="dark"] #scbar {
   background: var(--pj-bg-2) !important;
@@ -1000,6 +1025,64 @@ html[data-pj-theme="dark"] #followlist > li {
 html[data-pj-theme="dark"] #followlist .flw_article,
 html[data-pj-theme="dark"] #followlist .flw_message {
   color: var(--pj-text) !important;
+}
+/* ---------- 门户页（portal） ---------- */
+html[data-pj-theme="dark"] #diy1 .frame {
+  background-color: var(--pj-bg-2) !important;
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] #diy1 .frame .block,
+html[data-pj-theme="dark"] #diy1 .module {
+  background-color: transparent !important;
+}
+html[data-pj-theme="dark"] #diy1 .module.xl,
+html[data-pj-theme="dark"] #diy1 .module.xl1 {
+  background-color: var(--pj-bg-1) !important;
+}
+html[data-pj-theme="dark"] #diy1 .slidebar li {
+  background: rgba(255, 255, 255, .16) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #diy1 .slidebar li.on {
+  background: var(--pj-accent) !important;
+  color: #fff !important;
+}
+html[data-pj-theme="dark"] #diy1 .frame .title,
+html[data-pj-theme="dark"] #diy1 .module .title {
+  color: #fff !important;
+}
+/* ---------- 版块跳转弹层（#flsrchdiv） ---------- */
+html[data-pj-theme="dark"] #flsrchdiv {
+  background: var(--pj-bg-2) !important;
+  border: 1px solid var(--pj-border) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #flsrchdiv .mbm {
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] #flsrchdiv input.px {
+  background: var(--pj-bg-1) !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl li {
+  background: var(--pj-bg-1) !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl a { color: var(--pj-link) !important; }
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl .bbda {
+  background: transparent !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text-strong) !important;
+}
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl .xw1 a { color: var(--pj-text-strong) !important; }
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl a:hover,
+html[data-pj-theme="dark"] #flsrchdiv .jump_bdl .a a {
+  background-color: var(--pj-bg-3) !important;
+  color: #fff !important;
 }`;
   const MODE_KEY = 'pj-dark-mode-mode';
   const LEGACY_KEY = 'pj-dark-mode';
@@ -1020,7 +1103,7 @@ html[data-pj-theme="dark"] #followlist .flw_message {
     hot: '#f19790',
     blue: '#f1c4cd',
     hotIcons: '3',
-    navIcons: false
+    navIcons: true
   };
 
   /* GM_* 存储优先，未安装管理器时回退到 localStorage */
