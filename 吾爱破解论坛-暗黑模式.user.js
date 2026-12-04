@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.6.4
+// @version      1.6.6
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -158,8 +158,8 @@ html[data-pj-theme="dark"] .comiis_nav {
 }
 html[data-pj-theme="dark"] .comiis_nav a { color: var(--pj-text); }
 html[data-pj-theme="dark"] .comiis_nav a:hover { color: var(--pj-link-hover); }
-/* 版块快捷导航的白底图标是整张 JPG，无法单独改背景色，隐藏图标并保留原有 58px 间隔 */
-html[data-pj-theme="dark"] .comiis_nav ul[class*="nav_ico"] {
+/* 版块快捷导航的图标是整张白底 JPG，默认隐藏并保留原有 58px 间隔，可在设置中开启 */
+html[data-pj-theme="dark"][data-pj-nav-icons="off"] .comiis_nav ul[class*="nav_ico"] {
   background-image: none !important;
   background-color: transparent !important;
 }
@@ -986,7 +986,21 @@ html[data-pj-theme="dark"] .flw_attach span { color: var(--pj-text-dim) !importa
 html[data-pj-theme="dark"] .flw_author,
 html[data-pj-theme="dark"] .flw_author a { color: var(--pj-text-dim) !important; }
 html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !important; }
-`;
+
+/* ---------- 关注动态页（我的关注） ---------- */
+html[data-pj-theme="dark"] #ct,
+html[data-pj-theme="dark"] #ct.ct2_a,
+html[data-pj-theme="dark"] #ct.wp,
+html[data-pj-theme="dark"] .mn {
+  background: transparent !important;
+}
+html[data-pj-theme="dark"] #followlist > li {
+  border-bottom: 1px solid var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] #followlist .flw_article,
+html[data-pj-theme="dark"] #followlist .flw_message {
+  color: var(--pj-text) !important;
+}`;
   const MODE_KEY = 'pj-dark-mode-mode';
   const LEGACY_KEY = 'pj-dark-mode';
   const SETTINGS_KEY = 'pj-dark-settings';
@@ -1005,7 +1019,8 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
     accent: '#1a73e8',
     hot: '#f19790',
     blue: '#f1c4cd',
-    hotIcons: '3'
+    hotIcons: '3',
+    navIcons: false
   };
 
   /* GM_* 存储优先，未安装管理器时回退到 localStorage */
@@ -1159,6 +1174,13 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
   }
   applyHotIcons();
 
+  function applyNavIcons() {
+    root = document.documentElement;
+    if (!root) return;
+    root.setAttribute('data-pj-nav-icons', settings.navIcons ? 'on' : 'off');
+  }
+  applyNavIcons();
+
   let syncToggle = null;
   let panelHost = null;
   let panelShadow = null;
@@ -1197,6 +1219,7 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
     if (!ensureRootArtifacts()) return;
     applyVars();
     applyHotIcons();
+    applyNavIcons();
     applyTheme();
   }
   bootTheme();
@@ -1325,6 +1348,13 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
     });
   }
 
+  function syncPanelNav() {
+    if (!panelShadow) return;
+    panelShadow.querySelectorAll('.seg button[data-nav]').forEach(function (b) {
+      b.classList.toggle('on', (b.dataset.nav === 'on') === !!settings.navIcons);
+    });
+  }
+
   function syncPanelValues() {
     if (!panelShadow) return;
     panelShadow.querySelectorAll('input[data-key]').forEach(function (input) {
@@ -1337,6 +1367,7 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
     });
     syncPanelMode();
     syncPanelHot();
+    syncPanelNav();
   }
 
   function onSettingsChanged() {
@@ -1404,6 +1435,12 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
         <div class="ttl">热门模块图标</div>
         <div class="seg">${hotSeg}</div>
         <div class="hint">开：原版精灵图标；关：隐藏图标；1/2/3：替换样式</div>
+        <div class="ttl">版块快捷导航图标</div>
+        <div class="seg">
+          <button type="button" data-nav="on">开</button>
+          <button type="button" data-nav="off">关</button>
+        </div>
+        <div class="hint">开启后显示站点原版白底图标，深色背景下会偏亮</div>
       </div>
       <div class="ft"><button type="button" class="reset">恢复默认</button><button type="button" class="ok">完成</button></div>
     </div>`;
@@ -1428,6 +1465,15 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
       });
     });
 
+    shadow.querySelectorAll('.seg button[data-nav]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        settings.navIcons = b.dataset.nav === 'on';
+        saveSettings();
+        applyNavIcons();
+        syncPanelNav();
+      });
+    });
+
     shadow.querySelectorAll('input[data-key]').forEach(function (input) {
       input.addEventListener('input', function () {
         settings[input.dataset.key] = input.value;
@@ -1440,6 +1486,7 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
       saveSettings();
       applyVars();
       applyHotIcons();
+      applyNavIcons();
       syncPanelValues();
       if (isDark()) root.style.backgroundColor = settings.bg;
     });
@@ -1475,6 +1522,7 @@ html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !imp
       saveSettings();
       applyVars();
       applyHotIcons();
+      applyNavIcons();
       if (panelShadow) syncPanelValues();
       setMode(DARK);
     });
