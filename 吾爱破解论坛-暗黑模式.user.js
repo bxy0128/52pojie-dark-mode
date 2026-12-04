@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.6.9
+// @version      1.6.10
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -185,7 +185,7 @@ html[data-pj-theme="dark"][data-pj-nav-icons="on"] .comiis_nav ul[class*="nav_ic
   height: 50px;
   background-repeat: no-repeat;
   background-position: 0 0;
-  filter: invert(0.86) hue-rotate(180deg) brightness(1.12);
+  filter: grayscale(1) invert(0.73) brightness(1.1) contrast(1.04);
   pointer-events: none;
 }
 html[data-pj-theme="dark"] #scbar {
