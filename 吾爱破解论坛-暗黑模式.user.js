@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.1
+// @version      1.7.2
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -1132,6 +1132,20 @@ html[data-pj-theme="dark"] #flsrchdiv .jump_bdl a:hover,
 html[data-pj-theme="dark"] #flsrchdiv .jump_bdl .a a {
   background-color: var(--pj-bg-3) !important;
   color: #fff !important;
+}
+/* ---------- 评分弹层内层区块 ---------- */
+html[data-pj-theme="dark"] #fwin_rate .tm_c .o,
+html[data-pj-theme="dark"] .fwin .tm_c .o {
+  background: var(--pj-bg-1) !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #fwin_rate .tm_c .o label,
+html[data-pj-theme="dark"] #fwin_rate .tm_c .o a { color: var(--pj-text) !important; }
+html[data-pj-theme="dark"] #rateform p {
+  background: var(--pj-bg-1) !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text) !important;
 }`;
   const MODE_KEY = 'pj-dark-mode-mode';
   const LEGACY_KEY = 'pj-dark-mode';
