@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.0
+// @version      1.7.1
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -306,11 +306,60 @@ html[data-pj-theme="dark"] #fjump_menu li.a a {
   background-color: var(--pj-bg-4) !important;
   color: var(--pj-link-hover) !important;
 }
-html[data-pj-theme="dark"] .fwin { background: var(--pj-bg-2) !important; border-color: var(--pj-border) !important; }
+html[data-pj-theme="dark"] .fwinmask { background: rgba(0, 0, 0, .6) !important; }
+html[data-pj-theme="dark"] .fwin,
+html[data-pj-theme="dark"] #fwin_rate,
+html[data-pj-theme="dark"] .fwin_content,
+html[data-pj-theme="dark"] [id^="fwin_content_"] {
+  background: var(--pj-bg-2) !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .6) !important;
+}
+html[data-pj-theme="dark"] .fwin table,
+html[data-pj-theme="dark"] .fwin tbody,
+html[data-pj-theme="dark"] .fwin tr,
+html[data-pj-theme="dark"] .fwin td { background: transparent !important; }
+html[data-pj-theme="dark"] .fwin .dt td,
+html[data-pj-theme="dark"] .fwin .dt th {
+  background: transparent !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .fwin .dt th { background: var(--pj-bg-3) !important; }
+html[data-pj-theme="dark"] .fwin label,
+html[data-pj-theme="dark"] .fwin p,
+html[data-pj-theme="dark"] .fwin .ratelist,
+html[data-pj-theme="dark"] .fwin .rate { color: var(--pj-text) !important; }
+html[data-pj-theme="dark"] .fwin input.px,
+html[data-pj-theme="dark"] .fwin input[type="text"],
+html[data-pj-theme="dark"] .fwin input[type="number"],
+html[data-pj-theme="dark"] .fwin textarea,
+html[data-pj-theme="dark"] .fwin select {
+  background: var(--pj-bg-1) !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .fwin button.pn,
+html[data-pj-theme="dark"] .fwin .pn {
+  background: var(--pj-bg-3) !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .fwin .pnc,
+html[data-pj-theme="dark"] .fwin button.pnc {
+  background: var(--pj-accent) !important;
+  border-color: var(--pj-accent) !important;
+}
+html[data-pj-theme="dark"] .fwin .flb { border-color: var(--pj-border-soft) !important; }
+html[data-pj-theme="dark"] .fwin .pnc strong { color: #fff !important; }
+html[data-pj-theme="dark"] .fwin .flb em { color: var(--pj-text-strong) !important; }
+html[data-pj-theme="dark"] .fwin .flb span,
+html[data-pj-theme="dark"] .fwin .flb span a { color: var(--pj-text-dim) !important; }
 html[data-pj-theme="dark"] .flb { background: var(--pj-bg-3) !important; color: var(--pj-text) !important; }
 html[data-pj-theme="dark"] .flb em a,
 html[data-pj-theme="dark"] .flb strong { color: var(--pj-text-strong) !important; }
-html[data-pj-theme="dark"] .flbc { background-color: transparent !important; }
+html[data-pj-theme="dark"] .flbc { background-color: transparent !important; filter: invert(1) brightness(1.6); }
 
 /* ---------- 头像 / 图片 ---------- */
 html[data-pj-theme="dark"] .avt img {
