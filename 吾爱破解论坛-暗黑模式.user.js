@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.7
+// @version      1.7.8
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -605,6 +605,17 @@ html[data-pj-theme="dark"]:not([data-pj-img="off"]) .t_f img.pj-large-img,
 html[data-pj-theme="dark"]:not([data-pj-img="off"]) .parsedown-markdown img.pj-large-img {
   background-color: rgba(0, 0, 0, .1) !important;
   filter: brightness(.9);
+}
+/* 右上角签到按钮：白底图反色后用 screen 融掉白底，深色图标也会变亮 */
+html[data-pj-theme="dark"] body > div:nth-of-type(7) > div > div:nth-of-type(1) > div > p:nth-of-type(2) > img,
+html[data-pj-theme="dark"] img[alt*="签到"],
+html[data-pj-theme="dark"] img[title*="签到"],
+html[data-pj-theme="dark"] a[href*="paulsign"] img,
+html[data-pj-theme="dark"] a[href*="qiandao"] img,
+html[data-pj-theme="dark"] img[src*="qiandao"] {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  border-radius: 4px;
 }
 
 /* @pj:module:home */
