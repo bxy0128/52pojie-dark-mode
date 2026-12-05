@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.6
+// @version      1.7.7
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -285,6 +285,7 @@ html[data-pj-theme="dark"] .pg label .px {
   color: var(--pj-text) !important;
 }
 
+/* @pj:module:popup */
 /* ---------- 下拉菜单 / 浮层 ---------- */
 html[data-pj-theme="dark"] .p_pop,
 html[data-pj-theme="dark"] .p_pof,
@@ -369,6 +370,7 @@ html[data-pj-theme="dark"] .flb em a,
 html[data-pj-theme="dark"] .flb strong { color: var(--pj-text-strong) !important; }
 html[data-pj-theme="dark"] .flbc { background-color: transparent !important; filter: invert(1) brightness(1.6); }
 
+/* @pj:module:editor */
 /* ---------- 发帖 / 回复页编辑器工具栏（Discuz 原版编辑器） ---------- */
 html[data-pj-theme="dark"] .edt {
   border-color: var(--pj-border) !important;
@@ -589,6 +591,7 @@ html[data-pj-theme="dark"] #zxsq_editor_menutable .fsb {
   border-color: var(--pj-border-soft) !important;
 }
 
+/* @pj:module:base */
 /* ---------- 头像 / 图片 ---------- */
 html[data-pj-theme="dark"] .avt img {
   background: var(--pj-bg-1) !important;
@@ -604,6 +607,7 @@ html[data-pj-theme="dark"]:not([data-pj-img="off"]) .parsedown-markdown img.pj-l
   filter: brightness(.9);
 }
 
+/* @pj:module:home */
 /* ---------- 首页信息条 / 排行榜模块 ---------- */
 html[data-pj-theme="dark"] #chart { color: var(--pj-text-dim) !important; }
 html[data-pj-theme="dark"] .chart {
@@ -693,6 +697,7 @@ html[data-pj-theme="dark"] [id="mjs:tip"] strong { color: var(--pj-hot) !importa
 html[data-pj-theme="dark"] .tipinfo_7ree br,
 html[data-pj-theme="dark"] [id="mjs:tip"] br { color: inherit !important; }
 
+/* @pj:module:forum */
 /* ---------- 版块列表 ---------- */
 html[data-pj-theme="dark"] .tl .th {
   background: var(--pj-bg-3) none !important;
@@ -766,6 +771,7 @@ html[data-pj-theme="dark"] .tl th a:visited,
 html[data-pj-theme="dark"] .tl td.fn a:visited,
 html[data-pj-theme="dark"] #threadlisttableid a.xst:visited { color: #c58af9 !important; }
 
+/* @pj:module:base */
 /* ---------- 悬停标题 / 第三方悬停预览 ---------- */
 html[data-pj-theme="dark"] #threadlisttableid tr:hover > th,
 html[data-pj-theme="dark"] #threadlisttableid tr:hover > td,
@@ -857,6 +863,7 @@ html[data-pj-theme="dark"] td[style*="border-right"],
 html[data-pj-theme="dark"] td[style*="border-bottom"],
 html[data-pj-theme="dark"] td[style*="border-top"] { border-color: var(--pj-border-soft) !important; }
 
+/* @pj:module:viewthread */
 /* ---------- 帖子详情 ---------- */
 html[data-pj-theme="dark"] .pl,
 html[data-pj-theme="dark"] .pl .pct,
@@ -1053,6 +1060,7 @@ html[data-pj-theme="dark"] .zoominner { background: var(--pj-bg-3) !important; }
 html[data-pj-theme="dark"] .attach_preview,
 html[data-pj-theme="dark"] .attach_preview img { border-color: var(--pj-border) !important; }
 
+/* @pj:module:editor */
 /* ---------- 发帖 / 回复编辑器 ---------- */
 html[data-pj-theme="dark"] .tedt {
   background: var(--pj-bg-1) !important;
@@ -1073,6 +1081,7 @@ html[data-pj-theme="dark"] .tedt .pt {
 html[data-pj-theme="dark"] .fpd a { filter: invert(1) brightness(.85); }
 html[data-pj-theme="dark"] .fpd a:hover { filter: invert(1) brightness(1.1); }
 
+/* @pj:module:base */
 /* ---------- 右侧悬浮工具条 ---------- */
 html[data-pj-theme="dark"] #jz52top,
 #jz52top {
@@ -1274,6 +1283,7 @@ html[data-pj-theme="dark"] .relatedlink:hover {
   border-bottom-color: var(--pj-border) !important;
 }
 
+/* @pj:module:search */
 /* ---------- 搜索页 ---------- */
 html[data-pj-theme="dark"] .sttl {
   background: var(--pj-bg-3) !important;
@@ -1288,6 +1298,7 @@ html[data-pj-theme="dark"] .tsm .a a { color: var(--pj-text) !important; }
 html[data-pj-theme="dark"] .cttp .unfold,
 html[data-pj-theme="dark"] .cttp .fold { color: var(--pj-link) !important; }
 
+/* @pj:module:space */
 /* ---------- 个人空间 / 广播页 ---------- */
 html[data-pj-theme="dark"] #uhd {
   background: var(--pj-bg-2) !important;
@@ -1346,6 +1357,7 @@ html[data-pj-theme="dark"] .flw_author,
 html[data-pj-theme="dark"] .flw_author a { color: var(--pj-text-dim) !important; }
 html[data-pj-theme="dark"] .flw_quote { border-left-color: var(--pj-border) !important; }
 
+/* @pj:module:follow */
 /* ---------- 关注动态页（我的关注） ---------- */
 html[data-pj-theme="dark"] #ct,
 html[data-pj-theme="dark"] #ct.ct2_a,
@@ -1360,6 +1372,7 @@ html[data-pj-theme="dark"] #followlist .flw_article,
 html[data-pj-theme="dark"] #followlist .flw_message {
   color: var(--pj-text) !important;
 }
+/* @pj:module:portal */
 /* ---------- 门户页（portal） ---------- */
 html[data-pj-theme="dark"] #diy1 .frame {
   background-color: var(--pj-bg-2) !important;
@@ -1385,6 +1398,7 @@ html[data-pj-theme="dark"] #diy1 .frame .title,
 html[data-pj-theme="dark"] #diy1 .module .title {
   color: #fff !important;
 }
+/* @pj:module:popup */
 /* ---------- 版块跳转弹层（#flsrchdiv） ---------- */
 html[data-pj-theme="dark"] #flsrchdiv {
   background: var(--pj-bg-2) !important;
@@ -1453,8 +1467,20 @@ html[data-pj-theme="dark"] #rateform p {
     hotIcons: '3',
     navIcons: true,
     codeBlocks: true,
-    imgDim: true
+    imgDim: true,
+    modules: {
+      home: true,
+      forum: true,
+      viewthread: true,
+      editor: true,
+      search: true,
+      space: true,
+      follow: true,
+      portal: true,
+      popup: true
+    }
   };
+  const MODULE_KEYS = ['home', 'forum', 'viewthread', 'editor', 'search', 'space', 'follow', 'portal', 'popup'];
 
   /* GM_* 存储优先，未安装管理器时回退到 localStorage */
   function storeGet(key, fallback) {
@@ -1492,6 +1518,13 @@ html[data-pj-theme="dark"] #rateform p {
       const value = saved[key];
       if (key === 'hotIcons') {
         out[key] = ['on', 'off', '1', '2', '3'].indexOf(value) >= 0 ? value : fallback;
+      } else if (key === 'modules') {
+        const src = value && typeof value === 'object' ? value : {};
+        const mods = {};
+        MODULE_KEYS.forEach(function (k) {
+          mods[k] = typeof src[k] === 'boolean' ? src[k] : true;
+        });
+        out[key] = mods;
       } else if (typeof fallback === 'boolean') {
         out[key] = typeof value === 'boolean' ? value : fallback;
       } else if (typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)) {
@@ -1572,10 +1605,29 @@ html[data-pj-theme="dark"] #rateform p {
     } catch (e) { /* 忽略 */ }
   }
 
-  /* 注入暗色样式（选择器均以 html[data-pj-theme="dark"] 为前缀，移除属性即可关闭） */
-  const style = document.createElement('style');
-  style.id = 'pj-dark-theme-style';
-  style.textContent = CSS;
+  /* 按页面模块拆分样式，设置面板可逐项开关 */
+  function splitModuleCSS(css) {
+    const re = /\/\* @pj:module:([a-z]+) \*\//g;
+    const parts = [];
+    let last = 0, key = 'base', m;
+    while ((m = re.exec(css))) {
+      const text = css.slice(last, m.index);
+      if (text.trim()) parts.push({ key: key, css: text });
+      key = m[1];
+      last = m.index + m[0].length;
+    }
+    const tail = css.slice(last);
+    if (tail.trim()) parts.push({ key: key, css: tail });
+    return parts;
+  }
+
+  const moduleStyles = [];
+  splitModuleCSS(CSS).forEach(function (part) {
+    const el = document.createElement('style');
+    el.setAttribute('data-pj-module', part.key);
+    el.textContent = part.css;
+    moduleStyles.push(el);
+  });
 
   /* 用户自定义变量层，覆盖默认变量 */
   const varsStyle = document.createElement('style');
@@ -1585,8 +1637,11 @@ html[data-pj-theme="dark"] #rateform p {
   function ensureRootArtifacts() {
     if (!document.documentElement) return false;
     root = document.documentElement;
-    if (!style.isConnected) root.appendChild(style);
+    moduleStyles.forEach(function (el) {
+      if (!el.isConnected) root.appendChild(el);
+    });
     if (!varsStyle.isConnected) root.appendChild(varsStyle);
+    applyModules();
     return true;
   }
   ensureRootArtifacts();
@@ -1595,6 +1650,14 @@ html[data-pj-theme="dark"] #rateform p {
     varsStyle.textContent = varsCSS();
   }
   applyVars();
+
+  function applyModules() {
+    moduleStyles.forEach(function (el) {
+      const key = el.getAttribute('data-pj-module');
+      el.disabled = key !== 'base' && settings.modules[key] === false;
+    });
+  }
+  applyModules();
 
   function applyHotIcons() {
     root = document.documentElement;
@@ -1844,6 +1907,9 @@ html[data-pj-theme="dark"] #rateform p {
     panelShadow.querySelectorAll('input[data-bool]').forEach(function (input) {
       input.checked = !!settings[input.dataset.bool];
     });
+    panelShadow.querySelectorAll('input[data-module]').forEach(function (input) {
+      input.checked = settings.modules[input.dataset.module] !== false;
+    });
     syncPanelMode();
     syncPanelHot();
     syncPanelNav();
@@ -1920,6 +1986,17 @@ html[data-pj-theme="dark"] #rateform p {
           <button type="button" data-nav="off">关</button>
         </div>
         <div class="hint">开启后显示站点原版白底图标，深色背景下会偏亮</div>
+        <div class="ttl">页面模块</div>
+        <label class="row"><span>首页</span><input type="checkbox" data-module="home"></label>
+        <label class="row"><span>版块列表</span><input type="checkbox" data-module="forum"></label>
+        <label class="row"><span>帖子正文</span><input type="checkbox" data-module="viewthread"></label>
+        <label class="row"><span>发帖 / 回复编辑器</span><input type="checkbox" data-module="editor"></label>
+        <label class="row"><span>搜索页</span><input type="checkbox" data-module="search"></label>
+        <label class="row"><span>空间 / 广播</span><input type="checkbox" data-module="space"></label>
+        <label class="row"><span>我的关注</span><input type="checkbox" data-module="follow"></label>
+        <label class="row"><span>门户页</span><input type="checkbox" data-module="portal"></label>
+        <label class="row"><span>弹层 / 浮层</span><input type="checkbox" data-module="popup"></label>
+        <div class="hint">关闭后该区域的暗色适配会停用，恢复站点原始样式</div>
         <div class="ttl">帖子内容</div>
         <label class="row"><span>代码块暗色</span><input type="checkbox" data-bool="codeBlocks"></label>
         <label class="row"><span>大图暗色（约 10%）</span><input type="checkbox" data-bool="imgDim"></label>
@@ -1965,6 +2042,14 @@ html[data-pj-theme="dark"] #rateform p {
       });
     });
 
+    shadow.querySelectorAll('input[data-module]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        settings.modules[input.dataset.module] = input.checked;
+        saveSettings();
+        applyModules();
+      });
+    });
+
     shadow.querySelectorAll('input[data-key]').forEach(function (input) {
       input.addEventListener('input', function () {
         settings[input.dataset.key] = input.value;
@@ -1974,11 +2059,13 @@ html[data-pj-theme="dark"] #rateform p {
 
     shadow.querySelector('.reset').addEventListener('click', function () {
       settings = Object.assign({}, DEFAULTS);
+      settings.modules = Object.assign({}, DEFAULTS.modules);
       saveSettings();
       applyVars();
       applyHotIcons();
       applyNavIcons();
       applyContentToggles();
+      applyModules();
       syncPanelValues();
       if (isDark()) root.style.backgroundColor = settings.bg;
     });
@@ -2011,10 +2098,13 @@ html[data-pj-theme="dark"] #rateform p {
     });
     GM_registerMenuCommand('恢复默认（暗色）', function () {
       settings = Object.assign({}, DEFAULTS);
+      settings.modules = Object.assign({}, DEFAULTS.modules);
       saveSettings();
       applyVars();
       applyHotIcons();
       applyNavIcons();
+      applyContentToggles();
+      applyModules();
       if (panelShadow) syncPanelValues();
       setMode(DARK);
     });
