@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.5
+// @version      1.7.6
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -368,6 +368,226 @@ html[data-pj-theme="dark"] .flb { background: var(--pj-bg-3) !important; color: 
 html[data-pj-theme="dark"] .flb em a,
 html[data-pj-theme="dark"] .flb strong { color: var(--pj-text-strong) !important; }
 html[data-pj-theme="dark"] .flbc { background-color: transparent !important; filter: invert(1) brightness(1.6); }
+
+/* ---------- 发帖 / 回复页编辑器工具栏（Discuz 原版编辑器） ---------- */
+html[data-pj-theme="dark"] .edt {
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .edt .bar,
+html[data-pj-theme="dark"] .edt .cst,
+html[data-pj-theme="dark"] .edt .bbar {
+  background: var(--pj-bg-2) !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text-dim) !important;
+}
+html[data-pj-theme="dark"] .edt .btn,
+html[data-pj-theme="dark"] .edt .b1r,
+html[data-pj-theme="dark"] .edt .b2r {
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] .edt .bar a {
+  border-color: transparent !important;
+  color: var(--pj-link) !important;
+}
+html[data-pj-theme="dark"] .edt .bar a:hover,
+html[data-pj-theme="dark"] .edt .bar a.hover {
+  background-color: var(--pj-bg-4) !important;
+  border-color: var(--pj-accent) !important;
+  color: var(--pj-link-hover) !important;
+}
+/* 纯图标按钮：反色 + 色相旋转，让黑色图标在深灰底可见，彩色图标保持大致色相 */
+html[data-pj-theme="dark"] .edt .b2r a:not(.dp) {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
+}
+html[data-pj-theme="dark"] .edt .b2r a:not(.dp):hover {
+  background-color: #8f9396 !important;
+  border-color: #8f9396 !important;
+}
+/* 字体 / 字号下拉按钮：去掉白色底与浅色箭头，改用 CSS 三角 */
+html[data-pj-theme="dark"] .edt .b2r a.dp {
+  background-color: var(--pj-bg-1) !important;
+  background-image: none !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+  position: relative;
+  padding-right: 12px !important;
+}
+html[data-pj-theme="dark"] .edt .b2r a.dp::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  margin-top: -2px;
+  border: 4px solid transparent;
+  border-top-color: var(--pj-text-dim);
+  pointer-events: none;
+}
+/* 常用 / 全屏切换按钮 */
+html[data-pj-theme="dark"] #e_simple,
+html[data-pj-theme="dark"] #e_fullswitcher {
+  background: var(--pj-bg-3) !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text-dim) !important;
+  filter: none !important;
+}
+html[data-pj-theme="dark"] #e_simple:hover,
+html[data-pj-theme="dark"] #e_fullswitcher:hover {
+  background: var(--pj-bg-4) !important;
+  border-color: var(--pj-accent) !important;
+  color: var(--pj-link-hover) !important;
+}
+html[data-pj-theme="dark"] .edt .area {
+  background: var(--pj-bg-1) !important;
+}
+html[data-pj-theme="dark"] .edt .pt {
+  background: var(--pj-bg-1) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .edt .bbar,
+html[data-pj-theme="dark"] .edt .bbar a {
+  color: var(--pj-text-dim) !important;
+}
+html[data-pj-theme="dark"] a#typeid_ctrl {
+  background-color: var(--pj-bg-1) !important;
+  background-image: none !important;
+  border-color: var(--pj-border) !important;
+  color: var(--pj-text) !important;
+  position: relative;
+  padding-right: 12px !important;
+}
+html[data-pj-theme="dark"] a#typeid_ctrl::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  margin-top: -2px;
+  border: 4px solid transparent;
+  border-top-color: var(--pj-text-dim);
+  pointer-events: none;
+}
+
+/* ---------- Markdown 编辑器（SimpleMDE + CodeMirror） ---------- */
+html[data-pj-theme="dark"] .editor-toolbar {
+  background: var(--pj-bg-2) !important;
+  border-color: var(--pj-border-soft) !important;
+  opacity: 1 !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar a {
+  color: var(--pj-text-dim) !important;
+  border-color: transparent !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar a.active,
+html[data-pj-theme="dark"] .editor-toolbar a:hover {
+  background: var(--pj-bg-4) !important;
+  border-color: var(--pj-accent) !important;
+  color: var(--pj-link-hover) !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar i.separator {
+  border-left-color: var(--pj-border-soft) !important;
+  border-right-color: transparent !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar.fullscreen {
+  background: var(--pj-bg-2) !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar.fullscreen::before,
+html[data-pj-theme="dark"] .editor-toolbar.fullscreen::after {
+  background: none !important;
+}
+html[data-pj-theme="dark"] .editor-toolbar.disabled-for-preview a:not(.no-disable) {
+  background: var(--pj-bg-2) !important;
+}
+html[data-pj-theme="dark"] .CodeMirror {
+  background: var(--pj-bg-1) !important;
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] .CodeMirror-gutters {
+  background: var(--pj-bg-2) !important;
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] .CodeMirror-linenumber { color: var(--pj-text-dim) !important; }
+html[data-pj-theme="dark"] .CodeMirror-cursor { border-left-color: var(--pj-text) !important; }
+html[data-pj-theme="dark"] .CodeMirror-selected { background: rgba(138, 180, 248, .25) !important; }
+html[data-pj-theme="dark"] .CodeMirror-focused .CodeMirror-selected { background: rgba(138, 180, 248, .32) !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-header { color: var(--pj-text-strong) !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-quote { color: #9ccc65 !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-link { color: var(--pj-link) !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-url { color: var(--pj-text-dim) !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-string { color: #f1c4cd !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-comment {
+  color: var(--pj-text-dim) !important;
+  background: var(--pj-bg-3) !important;
+}
+html[data-pj-theme="dark"] .CodeMirror .cm-tag { color: #9ccc65 !important; }
+html[data-pj-theme="dark"] .CodeMirror .cm-attribute { color: #c5a3ff !important; }
+html[data-pj-theme="dark"] .editor-preview,
+html[data-pj-theme="dark"] .editor-preview-side {
+  background: var(--pj-bg-1) !important;
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] .editor-preview h1,
+html[data-pj-theme="dark"] .editor-preview h2,
+html[data-pj-theme="dark"] .editor-preview h3,
+html[data-pj-theme="dark"] .editor-preview h4,
+html[data-pj-theme="dark"] .editor-preview h5,
+html[data-pj-theme="dark"] .editor-preview h6,
+html[data-pj-theme="dark"] .editor-preview-side h1,
+html[data-pj-theme="dark"] .editor-preview-side h2,
+html[data-pj-theme="dark"] .editor-preview-side h3,
+html[data-pj-theme="dark"] .editor-preview-side h4,
+html[data-pj-theme="dark"] .editor-preview-side h5,
+html[data-pj-theme="dark"] .editor-preview-side h6 {
+  color: var(--pj-text-strong) !important;
+  border-bottom-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] .editor-preview a,
+html[data-pj-theme="dark"] .editor-preview-side a { color: var(--pj-link) !important; }
+html[data-pj-theme="dark"] .editor-preview pre,
+html[data-pj-theme="dark"] .editor-preview-side pre {
+  background: var(--pj-bg-1) !important;
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] .editor-preview code,
+html[data-pj-theme="dark"] .editor-preview-side code {
+  background: var(--pj-bg-3) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .editor-preview table td,
+html[data-pj-theme="dark"] .editor-preview table th,
+html[data-pj-theme="dark"] .editor-preview-side table td,
+html[data-pj-theme="dark"] .editor-preview-side table th {
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] .editor-preview blockquote,
+html[data-pj-theme="dark"] .editor-preview-side blockquote {
+  border-left-color: var(--pj-border) !important;
+  color: var(--pj-text-dim) !important;
+}
+html[data-pj-theme="dark"] .editor-statusbar { color: var(--pj-text-dim) !important; }
+html[data-pj-theme="dark"] #zxsq_editor_select {
+  background: var(--pj-bg-1) !important;
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] #zxsq_editor_menutable .mtm,
+html[data-pj-theme="dark"] #zxsq_editor_menutable .p_opt,
+html[data-pj-theme="dark"] #zxsq_editor_menutable .tb,
+html[data-pj-theme="dark"] #zxsq_editor_menutable .tb_s {
+  background: var(--pj-bg-2) !important;
+  background-image: none !important;
+  border-color: var(--pj-border-soft) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] #zxsq_editor_menutable .o,
+html[data-pj-theme="dark"] #zxsq_editor_menutable .pns,
+html[data-pj-theme="dark"] #zxsq_editor_menutable .fsb {
+  background: var(--pj-bg-2) !important;
+  color: var(--pj-text) !important;
+  border-color: var(--pj-border-soft) !important;
+}
 
 /* ---------- 头像 / 图片 ---------- */
 html[data-pj-theme="dark"] .avt img {
