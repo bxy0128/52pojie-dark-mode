@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.3
+// @version      1.7.4
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -721,6 +721,51 @@ html[data-pj-theme="dark"] .t_f td {
 }
 html[data-pj-theme="dark"] .t_f table th {
   background: var(--pj-bg-3) !important;
+}
+/* Markdown 渲染的帖子正文（parsedown-markdown） */
+html[data-pj-theme="dark"] .parsedown-markdown {
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown h1,
+html[data-pj-theme="dark"] .parsedown-markdown h2,
+html[data-pj-theme="dark"] .parsedown-markdown h3,
+html[data-pj-theme="dark"] .parsedown-markdown h4,
+html[data-pj-theme="dark"] .parsedown-markdown h5,
+html[data-pj-theme="dark"] .parsedown-markdown h6 {
+  color: var(--pj-text-strong) !important;
+  border-bottom-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown h1 code,
+html[data-pj-theme="dark"] .parsedown-markdown h2 code,
+html[data-pj-theme="dark"] .parsedown-markdown h3 code,
+html[data-pj-theme="dark"] .parsedown-markdown h4 code,
+html[data-pj-theme="dark"] .parsedown-markdown h5 code,
+html[data-pj-theme="dark"] .parsedown-markdown h6 code {
+  color: inherit !important;
+  background: transparent !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown a,
+html[data-pj-theme="dark"] .parsedown-markdown a:visited { color: var(--pj-link) !important; }
+html[data-pj-theme="dark"] .parsedown-markdown a:hover { color: var(--pj-link-hover) !important; }
+html[data-pj-theme="dark"] .parsedown-markdown hr {
+  background-color: var(--pj-border) !important;
+  border-color: var(--pj-border) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown p > code,
+html[data-pj-theme="dark"] .parsedown-markdown li > code {
+  background-color: var(--pj-bg-3) !important;
+  color: var(--pj-text) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown table thead {
+  background-color: var(--pj-bg-3) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown table tr,
+html[data-pj-theme="dark"] .parsedown-markdown table th,
+html[data-pj-theme="dark"] .parsedown-markdown table td {
+  border-color: var(--pj-border-soft) !important;
+}
+html[data-pj-theme="dark"] .parsedown-markdown table tr:nth-child(2n) {
+  background-color: transparent !important;
 }
 html[data-pj-theme="dark"] .pl .blockcode ol li:hover {
   background: var(--pj-bg-3) !important;
