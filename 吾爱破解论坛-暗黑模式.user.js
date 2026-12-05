@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         吾爱破解论坛 · 暗黑模式
 // @namespace    https://www.52pojie.cn/
-// @version      1.7.4
+// @version      1.7.5
 // @description  为吾爱破解论坛适配暗黑模式，支持暗色/亮色/跟随系统、颜色自定义与功能开关
 // @match        https://www.52pojie.cn/*
 // @match        https://52pojie.cn/*
@@ -377,6 +377,12 @@ html[data-pj-theme="dark"] .avt img {
 html[data-pj-theme="dark"] #hd h2 img {
   filter: brightness(0) invert(1);
 }
+/* 帖子内大图：约 10% 暗色，降低白底截图的刺眼感（可用设置开关关闭） */
+html[data-pj-theme="dark"]:not([data-pj-img="off"]) .t_f img.pj-large-img,
+html[data-pj-theme="dark"]:not([data-pj-img="off"]) .parsedown-markdown img.pj-large-img {
+  background-color: rgba(0, 0, 0, .1) !important;
+  filter: brightness(.9);
+}
 
 /* ---------- 首页信息条 / 排行榜模块 ---------- */
 html[data-pj-theme="dark"] #chart { color: var(--pj-text-dim) !important; }
@@ -679,20 +685,20 @@ html[data-pj-theme="dark"] .quote {
   background-color: var(--pj-bg-3) !important;
   color: #c4c7cc !important;
 }
-html[data-pj-theme="dark"] .blockcode {
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .blockcode {
   background: var(--pj-bg-1) !important;
   border-color: var(--pj-border) !important;
   color: var(--pj-text) !important;
 }
-html[data-pj-theme="dark"] .blockcode code,
-html[data-pj-theme="dark"] .blockcode pre {
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .blockcode code,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .blockcode pre {
   background: transparent !important;
   color: var(--pj-text) !important;
 }
-/* 帖子正文里的普通 pre / highlight.js 代码块 */
-html[data-pj-theme="dark"] .t_f pre,
-html[data-pj-theme="dark"] .plc pre,
-html[data-pj-theme="dark"] #postlist pre {
+/* 帖子正文里的普通 pre / highlight.js 代码块（可用设置开关关闭） */
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .t_f pre,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .plc pre,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) #postlist pre {
   background: var(--pj-bg-1) !important;
   background-image: none !important;
   border: 1px solid var(--pj-border-soft) !important;
@@ -700,16 +706,22 @@ html[data-pj-theme="dark"] #postlist pre {
   padding: 10px 12px !important;
   color: var(--pj-text) !important;
 }
-html[data-pj-theme="dark"] .t_f pre code,
-html[data-pj-theme="dark"] .t_f pre code.hljs,
-html[data-pj-theme="dark"] .plc pre code,
-html[data-pj-theme="dark"] #postlist pre code {
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .t_f pre code,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .t_f pre code.hljs,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .plc pre code,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) #postlist pre code {
   background: transparent !important;
   color: var(--pj-text) !important;
 }
-html[data-pj-theme="dark"] .t_f pre em.CopyMyCode,
-html[data-pj-theme="dark"] .t_f pre em.hideCode {
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .t_f pre em.CopyMyCode,
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .t_f pre em.hideCode {
   filter: brightness(2.1);
+}
+/* 关闭代码块暗色后，恢复站点浅色 pre 的深色正文（highlight.js 仍保留自身配色） */
+html[data-pj-theme="dark"][data-pj-code="off"] .t_f pre,
+html[data-pj-theme="dark"][data-pj-code="off"] .plc pre,
+html[data-pj-theme="dark"][data-pj-code="off"] #postlist pre {
+  color: #24292e !important;
 }
 /* 帖子正文内的表格 */
 html[data-pj-theme="dark"] .t_f table,
@@ -767,7 +779,7 @@ html[data-pj-theme="dark"] .parsedown-markdown table td {
 html[data-pj-theme="dark"] .parsedown-markdown table tr:nth-child(2n) {
   background-color: transparent !important;
 }
-html[data-pj-theme="dark"] .pl .blockcode ol li:hover {
+html[data-pj-theme="dark"]:not([data-pj-code="off"]) .pl .blockcode ol li:hover {
   background: var(--pj-bg-3) !important;
   color: var(--pj-link) !important;
 }
@@ -1219,7 +1231,9 @@ html[data-pj-theme="dark"] #rateform p {
     hot: '#f19790',
     blue: '#f1c4cd',
     hotIcons: '3',
-    navIcons: true
+    navIcons: true,
+    codeBlocks: true,
+    imgDim: true
   };
 
   /* GM_* 存储优先，未安装管理器时回退到 localStorage */
@@ -1380,6 +1394,50 @@ html[data-pj-theme="dark"] #rateform p {
   }
   applyNavIcons();
 
+  /* 帖子代码块 / 大图暗色开关：关闭时移除属性，让站点原始样式生效 */
+  function applyContentToggles() {
+    root = document.documentElement;
+    if (!root) return;
+    if (settings.codeBlocks) root.removeAttribute('data-pj-code');
+    else root.setAttribute('data-pj-code', 'off');
+    if (settings.imgDim) root.removeAttribute('data-pj-img');
+    else root.setAttribute('data-pj-img', 'off');
+  }
+  applyContentToggles();
+
+  /* 标记帖子正文中的大图，供 CSS 做约 10% 暗色处理 */
+  function markImage(img) {
+    if (!img || img.classList.contains('pj-large-img')) return;
+    const mark = function () {
+      if (img.naturalWidth >= 500 || img.getBoundingClientRect().width >= 300) {
+        img.classList.add('pj-large-img');
+      }
+    };
+    if (img.complete) mark();
+    else img.addEventListener('load', mark, { once: true });
+  }
+
+  function markLargeImages() {
+    document.querySelectorAll('.t_f img, .parsedown-markdown img').forEach(markImage);
+  }
+
+  let contentImagesWatched = false;
+  function watchContentImages() {
+    markLargeImages();
+    if (contentImagesWatched || !document.body) return;
+    contentImagesWatched = true;
+    const ob = new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'IMG') markImage(n);
+          else if (n.querySelectorAll) n.querySelectorAll('img').forEach(markImage);
+        });
+      });
+    });
+    ob.observe(document.body, { childList: true, subtree: true });
+  }
+
   let syncToggle = null;
   let panelHost = null;
   let panelShadow = null;
@@ -1419,7 +1477,9 @@ html[data-pj-theme="dark"] #rateform p {
     applyVars();
     applyHotIcons();
     applyNavIcons();
+    applyContentToggles();
     applyTheme();
+    watchContentImages();
   }
   bootTheme();
   document.addEventListener('DOMContentLoaded', bootTheme, { once: true });
@@ -1640,6 +1700,10 @@ html[data-pj-theme="dark"] #rateform p {
           <button type="button" data-nav="off">关</button>
         </div>
         <div class="hint">开启后显示站点原版白底图标，深色背景下会偏亮</div>
+        <div class="ttl">帖子内容</div>
+        <label class="row"><span>代码块暗色</span><input type="checkbox" data-bool="codeBlocks"></label>
+        <label class="row"><span>大图暗色（约 10%）</span><input type="checkbox" data-bool="imgDim"></label>
+        <div class="hint">关闭代码块暗色后恢复站点原样；大图暗色仅作用于帖子正文中的大图</div>
       </div>
       <div class="ft"><button type="button" class="reset">恢复默认</button><button type="button" class="ok">完成</button></div>
     </div>`;
@@ -1673,6 +1737,14 @@ html[data-pj-theme="dark"] #rateform p {
       });
     });
 
+    shadow.querySelectorAll('input[data-bool]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        settings[input.dataset.bool] = input.checked;
+        saveSettings();
+        applyContentToggles();
+      });
+    });
+
     shadow.querySelectorAll('input[data-key]').forEach(function (input) {
       input.addEventListener('input', function () {
         settings[input.dataset.key] = input.value;
@@ -1686,6 +1758,7 @@ html[data-pj-theme="dark"] #rateform p {
       applyVars();
       applyHotIcons();
       applyNavIcons();
+      applyContentToggles();
       syncPanelValues();
       if (isDark()) root.style.backgroundColor = settings.bg;
     });
